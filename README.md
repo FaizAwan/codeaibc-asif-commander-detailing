@@ -1,2 +1,5 @@
-# codeaibc-asif-commander-detailing
-commander-detailing by Asif
+# commander-detailing
+
+Built by **Asif** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/asif/commander-detailing/

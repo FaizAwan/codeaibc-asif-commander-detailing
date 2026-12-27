@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>COMMANDER DETAILING — Commander City</title>
+<meta name="description" content="Premium car detailing in Commander City, Karachi. Ceramic coating, paint correction, interior detailing. Demo packages and booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#05090b;--panel:#0b1216;--line:rgba(160,225,235,.16);--ink:#eef7f8;--mut:#93a8ad;--acc:#5ee7f2;--acc2:#ffb52e;--bottom:0px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+::selection{background:var(--acc);color:#03252a}
+
+/* ---------- pinned scroll cinema ---------- */
+.cinema{height:340vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#030708}
+.shot{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.shot.on{opacity:1}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,8,10,.55),transparent 30%,transparent 55%,rgba(3,8,10,.88));pointer-events:none}
+.giant{position:absolute;left:50%;top:9svh;transform:translateX(-50%);font-family:Anton,sans-serif;font-size:clamp(52px,13.2vw,220px);line-height:.86;letter-spacing:.01em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(190,240,248,.5);pointer-events:none;will-change:transform,opacity}
+.giant b{display:block;color:var(--ink);-webkit-text-stroke:0;text-shadow:0 10px 60px rgba(0,0,0,.7)}
+.giant .thin{font-size:.3em;letter-spacing:.22em;color:var(--acc);-webkit-text-stroke:0;font-family:Manrope;font-weight:800}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:22px clamp(18px,5vw,64px) calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.hud .step{font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--acc)}
+.hud h1,.hud .cap{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(30px,6vw,64px);line-height:1.02;text-transform:uppercase;max-width:12ch;margin-top:8px}
+.hud p{color:#c7d8db;max-width:38ch;margin-top:10px;font-size:15px;line-height:1.55}
+.scrollcue{flex:none;text-align:center;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.28em}
+.scrollcue i{display:block;width:1px;height:52px;margin:10px auto 0;background:linear-gradient(var(--acc),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.2);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.2);transform-origin:bottom}}
+.rail{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.rail span{width:4px;height:34px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+.rail span::after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleY(0);transform-origin:top}
+.rail span.done::after{transform:scaleY(1)}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,64px);font-weight:800;letter-spacing:.22em;font-size:12px}
+.topbar .mark{font-family:Anton,sans-serif;font-size:18px;letter-spacing:.14em}
+.topbar .mark em{color:var(--acc);font-style:normal}
+.topbar a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:11px 18px;background:rgba(5,12,15,.55);backdrop-filter:blur(8px)}
+.topbar a:active{background:var(--acc);color:#03252a}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,10vw,120px) clamp(18px,5vw,64px);max-width:1280px;margin:0 auto}
+.kick{font-size:12px;font-weight:800;letter-spacing:.32em;color:var(--acc);text-transform:uppercase}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(38px,7.5vw,84px);line-height:.98;text-transform:uppercase;margin:14px 0 16px}
+h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--acc)}
+.lead{color:var(--mut);font-size:16px;line-height:1.65;max-width:56ch}
+
+/* before / after */
+.ba{position:relative;margin-top:36px;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;touch-action:none;user-select:none;background:#0a1114}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before{filter:grayscale(.85) brightness(.62) contrast(.85)}
+.ba .afterwrap{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split,55%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--split,55%);width:2px;background:var(--acc);transform:translateX(-1px)}
+.ba .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--acc);color:#03252a;font-weight:800;font-size:13px;padding:12px 14px;border-radius:999px;white-space:nowrap}
+.ba .tag{position:absolute;top:16px;font-size:11px;font-weight:800;letter-spacing:.26em;padding:8px 12px;border-radius:999px;background:rgba(3,10,13,.65);backdrop-filter:blur(6px)}
+.ba .tag.l{left:16px}.ba .tag.r{right:16px;color:var(--acc)}
+.ba-note{color:var(--mut);font-size:13px;margin-top:12px}
+
+/* services */
+.svc{margin-top:40px;border-top:1px solid var(--line)}
+.svc article{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:24px 4px;border-bottom:1px solid var(--line)}
+.svc .no{font-family:Anton,sans-serif;color:transparent;-webkit-text-stroke:1px var(--acc);font-size:30px}
+.svc h3{font-size:20px;font-weight:800}
+.svc p{color:var(--mut);font-size:14px;line-height:1.55;margin-top:4px;max-width:52ch}
+.svc .time{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--acc);white-space:nowrap}
+
+/* packages */
+.demo-flag{display:inline-flex;align-items:center;gap:8px;margin-top:18px;border:1px dashed rgba(255,181,46,.55);color:var(--acc2);border-radius:999px;padding:9px 16px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.pack{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.pack.hot{border-color:rgba(94,231,242,.65);background:linear-gradient(180deg,rgba(94,231,242,.12),var(--panel) 55%)}
+.pack .badge{align-self:flex-start;margin-bottom:14px;background:var(--acc);color:#03252a;font-size:10px;font-weight:800;letter-spacing:.18em;padding:6px 10px;border-radius:999px}
+.pack h3{font-family:Anton,sans-serif;font-weight:400;font-size:27px;text-transform:uppercase;letter-spacing:.02em}
+.pack .for{color:var(--mut);font-size:13px;margin-top:6px;line-height:1.5}
+.price{margin:22px 0 4px;font-family:Anton,sans-serif;font-size:44px}
+.price small{font-size:14px;color:var(--mut);font-family:Manrope;font-weight:700}
+.pack ul{list-style:none;margin:18px 0 26px;display:grid;gap:11px;color:#cfdee1;font-size:14px;line-height:1.45}
+.pack li{padding-left:26px;position:relative}
+.pack li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+.pack button{margin-top:auto;border:0;border-radius:14px;padding:15px;font-weight:800;background:rgba(94,231,242,.14);color:var(--acc);border:1px solid rgba(94,231,242,.4)}
+.pack.hot button{background:var(--acc);color:#03252a}
+.pack button:active{transform:scale(.98)}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.book .photo{border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.book .photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+form{display:grid;gap:16px;margin-top:8px}
+label{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);display:grid;gap:8px}
+input,select{background:#0a1318;border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:15px 16px;font-size:16px;width:100%;min-height:52px}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.slots{display:flex;flex-wrap:wrap;gap:10px}
+.slots button{border:1px solid var(--line);background:#0a1318;color:var(--ink);border-radius:999px;padding:12px 18px;font-weight:700}
+.slots button.sel{background:var(--acc);color:#03252a;border-color:var(--acc)}
+.submit{border:0;border-radius:16px;padding:18px;background:var(--acc);color:#03252a;font-weight:800;font-size:17px}
+.submit:active{transform:scale(.99)}
+.err{color:#ff9d8a;font-size:14px;font-weight:700;min-height:1.2em}
+.confirm{display:none;border:1px solid rgba(94,231,242,.5);background:rgba(94,231,242,.08);border-radius:20px;padding:24px}
+.confirm.show{display:block}
+.confirm h3{font-family:Anton,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase}
+.confirm dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:16px 0;font-size:15px}
+.confirm dt{color:var(--mut);font-weight:700}
+.confirm .acts{display:flex;gap:10px;flex-wrap:wrap}
+.confirm .acts button{border-radius:12px;padding:13px 18px;font-weight:800;border:1px solid rgba(94,231,242,.5);background:transparent;color:var(--acc)}
+.confirm .acts button:first-child{background:var(--acc);color:#03252a}
+
+footer{border-top:1px solid var(--line);padding:44px clamp(18px,5vw,64px) calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14px;line-height:1.6}
+footer .mark{font-family:Anton,sans-serif;font-size:30px;color:var(--ink);letter-spacing:.06em}
+footer .mark em{color:var(--acc);font-style:normal}
+
+/* sticky mobile CTA */
+.cta{position:fixed;left:14px;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;display:none}
+.cta a{display:flex;justify-content:center;align-items:center;min-height:56px;border-radius:16px;background:var(--acc);color:#03252a;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+
+@media(max-width:860px){
+  .packs{grid-template-columns:1fr}
+  .book{grid-template-columns:1fr}
+  .book .photo img{aspect-ratio:16/10}
+  .cta{display:block}
+  .giant{top:13svh;font-size:15.5vw}.topbar .mark{font-size:15px}.topbar a{white-space:nowrap;padding:10px 14px}
+  .shot img{object-position:62% 55%;transform:scale(1.15)}
+  .hud{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .hud p{font-size:14px;max-width:30ch}
+  .scrollcue{display:none}
+  .rail{right:10px}
+  .svc article{grid-template-columns:44px 1fr}
+  .svc .time{grid-column:2}
+  .ba{aspect-ratio:4/3}
+  .topbar .loc{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .scrollcue i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ======== SCROLL CINEMA ======== -->
+<div class="cinema" id="cinema">
+  <div class="stage">
+    <div class="shot on" data-shot><img src="__IMG0__" alt="Black sports car under hexagonal studio lights, water beading on ceramic-coated paint" fetchpriority="high"></div>
+    <div class="shot" data-shot><img src="__IMG1__" alt="Detailer foam-washing a black car" loading="lazy"></div>
+    <div class="shot" data-shot><img src="__IMG2__" alt="Gloved hands brush-cleaning tan leather interior trim" loading="lazy"></div>
+    <div class="shot" data-shot><img src="__IMG3__" alt="Mirror-shine black sports car in a premium detailing studio" loading="lazy"></div>
+    <div class="veil"></div>
+
+    <div class="topbar">
+      <span class="mark">COMMANDER <em>DETAILING</em></span>
+      <span class="loc">COMMANDER CITY · KARACHI</span>
+      <a href="#book">Book a slot</a>
+    </div>
+
+    <div class="giant" id="giant"><span class="thin">COMMANDER CITY</span><b>DETAILING</b></div>
+
+    <div class="rail" aria-hidden="true"><span data-rail></span><span data-rail></span><span data-rail></span><span data-rail></span></div>
+
+    <div class="hud">
+      <div>
+        <div class="step" id="hudStep">01 / THE SHINE</div>
+        <h1 id="hudTitle">Showroom shine. Street ready.</h1>
+        <p id="hudText">Ceramic coating, paint correction and interior revival — premium detailing inside Commander City. Keep scrolling, camera andar jayega.</p>
+      </div>
+      <div class="scrollcue">SCROLL<i></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== BEFORE / AFTER ======== -->
+<section>
+  <div class="kick">Before → After</div>
+  <h2>Drag karo.<br><em>Fark dekho.</em></h2>
+  <p class="lead">Dull, swirled paint se mirror finish tak — paint correction ke baad light paint par aise phisalti hai. Handle ko left-right drag karke khud check karo.</p>
+  <div class="ba" id="ba" role="slider" aria-label="Before and after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" tabindex="0">
+    <img class="before" src="__IMG3__" alt="Car paint before detailing, dull and grey">
+    <div class="afterwrap"><img src="__IMG3__" alt="Car paint after detailing, deep mirror shine"></div>
+    <span class="tag l">BEFORE</span><span class="tag r">AFTER</span>
+    <div class="handle"></div>
+  </div>
+  <p class="ba-note">Demo visual — asal result car ki paint condition par depend karta hai.</p>
+</section>
+
+<!-- ======== SERVICES ======== -->
+<section style="padding-top:0">
+  <div class="kick">Services</div>
+  <h2>Har surface,<br><em>command mein.</em></h2>
+  <div class="svc">
+    <article><span class="no">01</span><div><h3>Ceramic Coating</h3><p>Hydrophobic protection jo paani ko beads bana kar gira de — shine saalon tak lock.</p></div><span class="time">1–2 DAYS</span></article>
+    <article><span class="no">02</span><div><h3>Paint Correction</h3><p>Swirl marks, halki scratches aur oxidation machine-polish se khatam, depth wapas.</p></div><span class="time">6–10 HRS</span></article>
+    <article><span class="no">03</span><div><h3>Interior Detailing</h3><p>Leather care, steam cleaning, vents aur har seam — cabin phir se naya jaisa.</p></div><span class="time">3–5 HRS</span></article>
+    <article><span class="no">04</span><div><h3>Foam Wash &amp; Wax</h3><p>pH-neutral snow foam, two-bucket hand wash, tyres aur glass — weekly shine ritual.</p></div><span class="time">60–90 MIN</span></article>
+    <article><span class="no">05</span><div><h3>Engine Bay &amp; Headlights</h3><p>Engine bay degrease-dressing aur peeli headlights ki restoration, sealant ke saath.</p></div><span class="time">2–3 HRS</span></article>
+  </div>
+</section>
+
+<!-- ======== PACKAGES ======== -->
+<section id="packages" style="padding-top:0">
+  <div class="kick">Packages</div>
+  <h2>Apna level<br><em>choose karo.</em></h2>
+  <span class="demo-flag">Demo prices — final quote car dekh kar</span>
+  <div class="packs">
+    <article class="pack">
+      <h3>Essential Wash</h3>
+      <p class="for">Roz ki drive ke liye fresh, clean aur glossy.</p>
+      <div class="price">Rs 3,500 <small>/ demo</small></div>
+      <ul>
+        <li>Snow foam + hand wash</li>
+        <li>Interior vacuum &amp; wipe-down</li>
+        <li>Glass, tyres &amp; trim dressing</li>
+        <li>Spray wax shine</li>
+      </ul>
+      <button data-pack="Essential Wash — Rs 3,500 (demo)">Ye package book karo</button>
+    </article>
+    <article class="pack hot">
+      <span class="badge">MOST POPULAR</span>
+      <h3>Signature Detail</h3>
+      <p class="for">Poori car ka reset — andar bhi, bahar bhi.</p>
+      <div class="price">Rs 12,000 <small>/ demo</small></div>
+      <ul>
+        <li>Everything in Essential</li>
+        <li>Clay bar + machine polish</li>
+        <li>Leather clean &amp; condition</li>
+        <li>Engine bay dressing</li>
+        <li>6-month sealant protection</li>
+      </ul>
+      <button data-pack="Signature Detail — Rs 12,000 (demo)">Ye package book karo</button>
+    </article>
+    <article class="pack">
+      <h3>Ceramic Commander</h3>
+      <p class="for">Flagship protection, showroom se aage.</p>
+      <div class="price">Rs 45,000 <small>/ demo</small></div>
+      <ul>
+        <li>Everything in Signature</li>
+        <li>Multi-stage paint correction</li>
+        <li>3-year ceramic coating</li>
+        <li>Wheels, glass &amp; trim coating</li>
+        <li>Free first maintenance wash</li>
+      </ul>
+      <button data-pack="Ceramic Commander — Rs 45,000 (demo)">Ye package book karo</button>
+    </article>
+  </div>
+</section>
+
+<!-- ======== BOOKING ======== -->
+<section id="book" style="padding-top:0">
+  <div class="book">
+    <div>
+      <div class="kick">Booking</div>
+      <h2>Slot pakka<br><em>karo.</em></h2>
+      <p class="lead">Package, din aur time choose karo — summary tayyar ho jayegi jo tum copy karke bhej sakte ho.</p>
+      <span class="demo-flag">Demo booking — abhi koi real booking nahi jati</span>
+      <div class="photo" style="margin-top:28px"><img src="__IMG1__" alt="Detailer applying foam to a black car" loading="lazy"></div>
+    </div>
+    <div>
+      <form id="bookForm" novalidate>
+        <label>Tumhara naam
+          <input id="fName" type="text" autocomplete="name" placeholder="e.g. Ahmed Khan">
+        </label>
+        <label>Car (make + model)
+          <input id="fCar" type="text" placeholder="e.g. Toyota Corolla Altis">
+        </label>
+        <label>Package
+          <select id="fPack">
+            <option>Essential Wash — Rs 3,500 (demo)</option>
+            <option selected>Signature Detail — Rs 12,000 (demo)</option>
+            <option>Ceramic Commander — Rs 45,000 (demo)</option>
+          </select>
+        </label>
+        <div class="row2">
+          <label>Din
+            <input id="fDate" type="date">
+          </label>
+          <label>Car size
+            <select id="fSize">
+              <option>Hatchback / Sedan</option>
+              <option>SUV / Crossover</option>
+              <option>Pickup / 7-Seater</option>
+              <option>Sports / Luxury</option>
+            </select>
+          </label>
+        </div>
+        <label>Time slot</label>
+        <div class="slots" id="slots">
+          <button type="button">9:00 AM</button>
+          <button type="button" class="sel">11:00 AM</button>
+          <button type="button">1:00 PM</button>
+          <button type="button">3:00 PM</button>
+          <button type="button">5:00 PM</button>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="submit" type="submit">Demo booking confirm karo →</button>
+      </form>
+
+      <div class="confirm" id="confirm" aria-live="polite">
+        <h3>✓ Slot note ho gaya</h3>
+        <dl id="confirmList"></dl>
+        <p style="color:var(--mut);font-size:13px;line-height:1.55;margin-bottom:16px">Ye demo confirmation hai — asal studio ko kuch nahi bheja gaya. Summary copy karke jahan chaho bhej do.</p>
+        <div class="acts">
+          <button id="copyBtn" type="button">Summary copy karo</button>
+          <button id="againBtn" type="button">Doosri booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="mark">COMMANDER <em>DETAILING</em></div>
+    <p>Premium car detailing · Commander City, Karachi<br>Demo website — packages aur prices demo hain.</p>
+  </div>
+  <p>Ceramic · Correction · Interior<br>Subah 9 — Raat 9, haftay ke 7 din (demo timings)</p>
+</footer>
+
+<div class="cta"><a href="#book">Book a detailing slot →</a></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- scroll cinema ---- */
+  var cinema = document.getElementById("cinema");
+  var shots = Array.prototype.slice.call(document.querySelectorAll("[data-shot]"));
+  var rails = Array.prototype.slice.call(document.querySelectorAll("[data-rail]"));
+  var giant = document.getElementById("giant");
+  var hudStep = document.getElementById("hudStep");
+  var hudTitle = document.getElementById("hudTitle");
+  var hudText = document.getElementById("hudText");
+  var scenes = [
+    {step:"01 / THE SHINE", title:"Showroom shine. Street ready.", text:"Ceramic coating, paint correction and interior revival — premium detailing inside Commander City. Keep scrolling, camera andar jayega."},
+    {step:"02 / THE WASH", title:"Foam pehle. Ghalti kabhi nahi.", text:"pH-neutral snow foam gandagi ko paint se uthata hai — bina scratch, bina shortcut. Har panel haath se."},
+    {step:"03 / THE CABIN", title:"Andar bhi utna hi naya.", text:"Leather, seams, vents — brush-by-brush interior detailing, steam ke saath. Cabin mein wapas betho to nayi car wali khushbu."},
+    {step:"04 / THE FINISH", title:"Mirror. Bas mirror.", text:"Correction aur ceramic ke baad paint light ko aaine ki tarah reflect karti hai. Neeche package choose karo aur slot pakka karo."}
+  ];
+  var current = -1, ticking = false;
+
+  function clamp(v){ return Math.max(0, Math.min(1, v)); }
+
+  function render(){
+    ticking = false;
+    var rect = cinema.getBoundingClientRect();
+    var total = cinema.offsetHeight - window.innerHeight;
+    var p = total > 0 ? clamp(-rect.top / total) : 0;
+    var seg = Math.min(scenes.length - 1, Math.floor(p * scenes.length));
+    var local = clamp(p * scenes.length - seg);
+
+    shots.forEach(function(shot, i){
+      var img = shot.firstElementChild;
+      if (i === seg){
+        shot.style.opacity = 1;
+        var base = window.innerWidth < 860 ? 1.28 : 1.06;
+        var scale = reduce ? base : base + local * 0.55;
+        var y = reduce ? 0 : local * -3;
+        img.style.transform = "scale(" + scale + ") translateY(" + y + "%)";
+      } else if (i === seg + 1){
+        shot.style.opacity = clamp((local - 0.72) / 0.28);
+        img.style.transform = "scale(1.06)";
+      } else {
+        shot.style.opacity = 0;
+      }
+    });
+    rails.forEach(function(r, i){ r.classList.toggle("done", i <= seg); });
+
+    if (seg !== current){
+      current = seg;
+      hudStep.textContent = scenes[seg].step;
+      hudTitle.textContent = scenes[seg].title;
+      hudText.textContent = scenes[seg].text;
+    }
+    var g = clamp(p * 3.2);
+    giant.style.opacity = String(1 - g);
+    giant.style.transform = "translateX(-50%) translateY(" + (-g * 90) + "px) scale(" + (1 + g * 0.35) + ")";
+  }
+  function onScroll(){
+    if (!ticking){ ticking = true; requestAnimationFrame(render); }
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll);
+  render();
+
+  /* ---- before / after drag ---- */
+  var ba = document.getElementById("ba");
+  function setSplit(clientX){
+    var r = ba.getBoundingClientRect();
+    var pct = clamp((clientX - r.left) / r.width) * 100;
+    pct = Math.max(4, Math.min(96, pct));
+    ba.style.setProperty("--split", pct + "%");
+    ba.setAttribute("aria-valuenow", String(Math.round(pct)));
+  }
+  var dragging = false;
+  ba.addEventListener("pointerdown", function(e){ dragging = true; ba.setPointerCapture(e.pointerId); setSplit(e.clientX); });
+  ba.addEventListener("pointermove", function(e){ if (dragging) setSplit(e.clientX); });
+  ba.addEventListener("pointerup", function(){ dragging = false; });
+  ba.addEventListener("pointercancel", function(){ dragging = false; });
+  ba.addEventListener("keydown", function(e){
+    var now = parseFloat(ba.getAttribute("aria-valuenow")) || 55;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight"){
+      e.preventDefault();
+      var next = Math.max(4, Math.min(96, now + (e.key === "ArrowRight" ? 4 : -4)));
+      ba.style.setProperty("--split", next + "%");
+      ba.setAttribute("aria-valuenow", String(Math.round(next)));
+    }
+  });
+
+  /* ---- package -> booking ---- */
+  var fPack = document.getElementById("fPack");
+  document.querySelectorAll("[data-pack]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      fPack.value = btn.getAttribute("data-pack");
+      document.getElementById("book").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+    });
+  });
+
+  /* ---- slots ---- */
+  var slot = "11:00 AM";
+  document.querySelectorAll("#slots button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#slots button").forEach(function(b){ b.classList.remove("sel"); });
+      btn.classList.add("sel");
+      slot = btn.textContent.trim();
+    });
+  });
+
+  /* ---- booking submit (demo) ---- */
+  var form = document.getElementById("bookForm");
+  var err = document.getElementById("err");
+  var confirm = document.getElementById("confirm");
+  var confirmList = document.getElementById("confirmList");
+  var summary = "";
+
+  var dateInput = document.getElementById("fDate");
+  var today = new Date();
+  dateInput.min = today.toISOString().slice(0, 10);
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var car = document.getElementById("fCar").value.trim();
+    var date = dateInput.value;
+    if (!name || !car || !date){
+      err.textContent = "Naam, car aur din — teeno bhar do, phir confirm hoga.";
+      return;
+    }
+    err.textContent = "";
+    var nice = new Date(date + "T00:00:00").toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+    var rows = [
+      ["Naam", name],
+      ["Car", car + " (" + document.getElementById("fSize").value + ")"],
+      ["Package", fPack.value],
+      ["Din", nice],
+      ["Time", slot],
+      ["Jagah", "Commander Detailing, Commander City Karachi"]
+    ];
+    confirmList.innerHTML = rows.map(function(r){
+      return "<dt>" + r[0] + "</dt><dd></dd>";
+    }).join("");
+    Array.prototype.forEach.call(confirmList.querySelectorAll("dd"), function(dd, i){
+      dd.textContent = rows[i][1];
+    });
+    summary = "COMMANDER DETAILING — Demo Booking\n" + rows.map(function(r){ return r[0] + ": " + r[1]; }).join("\n");
+    form.style.display = "none";
+    confirm.classList.add("show");
+    confirm.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var btn = this;
+    function done(){ btn.textContent = "✓ Copy ho gaya"; setTimeout(function(){ btn.textContent = "Summary copy karo"; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(done, done);
+    } else { done(); }
+  });
+  document.getElementById("againBtn").addEventListener("click", function(){
+    confirm.classList.remove("show");
+    form.style.display = "grid";
+    form.reset();
+    fPack.selectedIndex = 1;
+  });
+})();
+</script>
+<script src="imgs0.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
